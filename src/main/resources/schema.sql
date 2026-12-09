@@ -48,11 +48,11 @@
 --   • id = 6 (Arjun Das, +919876543215): 0 active tokens -> Use for fresh booking tests!
 -- ============================================================================
 
-CREATE DATABASE IF NOT EXISTS queuewise_pro
+CREATE DATABASE IF NOT EXISTS q_pro
   CHARACTER SET utf8mb4
   COLLATE utf8mb4_unicode_ci;
 
-USE queuewise_pro;
+USE q_pro;
 
 SET FOREIGN_KEY_CHECKS = 0;
 

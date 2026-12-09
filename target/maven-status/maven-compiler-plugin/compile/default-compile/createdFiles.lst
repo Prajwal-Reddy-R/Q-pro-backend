@@ -1,0 +1,17 @@
+com\queuewise\entity\BaseEntity.class
+com\queuewise\repository\UserRepository.class
+com\queuewise\service\AuthService.class
+com\queuewise\service\RotatingQrService.class
+com\queuewise\repository\BranchRepository.class
+com\queuewise\entity\PasswordResetToken.class
+com\queuewise\service\BranchService.class
+com\queuewise\repository\PasswordResetTokenRepository.class
+com\queuewise\entity\Tenant.class
+com\queuewise\common\enums\Role.class
+com\queuewise\controller\AuthController.class
+com\queuewise\QueueWiseProApplication.class
+com\queuewise\entity\User.class
+com\queuewise\service\TenantService.class
+com\queuewise\entity\Branch.class
+com\queuewise\repository\TenantRepository.class
+com\queuewise\controller\TenantBranchController.class

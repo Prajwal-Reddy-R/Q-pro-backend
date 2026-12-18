@@ -1,0 +1,14 @@
+package com.queuewise.repository;
+
+import com.queuewise.entity.Branch;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+import java.util.List;
+import java.util.Optional;
+
+@Repository
+public interface BranchRepository extends JpaRepository<Branch, Long> {
+    List<Branch> findByTenant_Id(Long tenantId);
+    Optional<Branch> findByIdAndTenant_OrgCode(Long id, String orgCode);
+}

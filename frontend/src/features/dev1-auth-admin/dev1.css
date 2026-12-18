@@ -1,0 +1,121 @@
+/* ============================================================================
+   DEVELOPER 1 STYLES (Landing, Login, Register Org, Reset Password, Admin, QR)
+   ============================================================================ */
+
+.dev1-hero {
+  background-color: #0f172a;
+  color: #ffffff;
+  padding: 36px 28px;
+  border-radius: 12px;
+  margin-bottom: 24px;
+}
+
+.dev1-hero h1 {
+  margin: 10px 0;
+  font-size: 28px;
+}
+
+.dev1-hero p {
+  color: #cbd5e1;
+  font-size: 15px;
+  max-width: 700px;
+}
+
+.dev1-auth-card {
+  max-width: 440px;
+  margin: 40px auto;
+}
+
+.dev1-register-card {
+  max-width: 580px;
+  margin: 32px auto;
+}
+
+.dev1-role-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  background-color: #f1f5f9;
+  padding: 4px;
+  border-radius: 8px;
+  margin-bottom: 14px;
+}
+
+.dev1-role-tab {
+  padding: 8px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  font-size: 13px;
+  font-weight: 600;
+  color: #475569;
+  cursor: pointer;
+}
+
+.dev1-role-tab.active {
+  background-color: #ffffff;
+  color: #1d4ed8;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.dev1-password-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.dev1-org-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.dev1-pill-btn {
+  padding: 6px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background-color: #f8fafc;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  color: #1e293b;
+}
+
+.dev1-pill-btn:hover {
+  background-color: #eef2ff;
+  border-color: #6366f1;
+}
+
+.dev1-policy-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.dev1-kiosk-card {
+  max-width: 480px;
+  margin: 32px auto;
+  text-align: center;
+}
+
+.dev1-qr-box {
+  display: inline-block;
+  padding: 16px;
+  background-color: #ffffff;
+  border: 2px solid #e2e8f0;
+  border-radius: 12px;
+  margin: 16px 0;
+}
+
+.dev1-demo-hint {
+  background-color: #f8fafc;
+  border: 1px dashed #cbd5e1;
+  border-radius: 6px;
+  padding: 10px;
+  font-size: 12px;
+  color: #475569;
+  margin-top: 14px;
+}

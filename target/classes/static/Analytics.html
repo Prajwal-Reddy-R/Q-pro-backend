@@ -1,0 +1,240 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QueueWise - Analytics</title>
+    <link rel="stylesheet" href="Analytics.css">
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>QueueWise</h2>
+    <a href="Dashboard.html">Dashboard</a>
+    <a href="Customers.html">Customers</a>
+    <a href="Notifications.html">Notifications</a>
+    <a href="Feedback.html">Feedback</a>
+    <a href="Analytics.html" class="active">Analytics</a>
+    <a href="Login.html">Logout</a>
+</div>
+
+<div class="main-content">
+
+    <header>
+        <div>
+            <h1>Analytics Dashboard</h1>
+            <p>Queue performance, replay and AI insights</p>
+        </div>
+    </header>
+
+    <!-- Tenant and Branch Selection -->
+    <section class="filter-section">
+        <h2>Analytics Filters</h2>
+
+        <div class="filter-grid">
+            <div class="form-group">
+                <label for="tenantId">Tenant ID</label>
+                <input type="number" id="tenantId"
+                       min="1" placeholder="Enter Tenant ID" required>
+            </div>
+
+            <div class="form-group">
+                <label for="branchId">Branch ID</label>
+                <input type="number" id="branchId"
+                       min="1" placeholder="Enter Branch ID" required>
+            </div>
+
+            <button type="button" id="loadDashboardBtn">
+                Load Analytics
+            </button>
+        </div>
+
+        <p id="dashboardMessage" class="message"></p>
+    </section>
+
+    <!-- Dashboard Metrics -->
+    <section class="section">
+        <h2>Queue Performance Metrics</h2>
+
+        <div class="metrics-grid">
+
+            <div class="metric-card">
+                <h3>Queue Health Score</h3>
+                <p id="queueHealthScore">--</p>
+            </div>
+
+            <div class="metric-card">
+                <h3>Jain's Fairness Score</h3>
+                <p id="fairnessScore">--</p>
+            </div>
+
+            <div class="metric-card">
+                <h3>Abandonment Rate</h3>
+                <p id="abandonmentRate">--</p>
+            </div>
+
+            <div class="metric-card">
+                <h3>No-Show Rate</h3>
+                <p id="noShowRate">--</p>
+            </div>
+
+            <div class="metric-card">
+                <h3>Average Wait</h3>
+                <p id="averageWait">--</p>
+            </div>
+
+            <div class="metric-card">
+                <h3>Average Service</h3>
+                <p id="averageService">--</p>
+            </div>
+
+            <div class="metric-card">
+                <h3>Counter Utilization</h3>
+                <p id="counterUtilization">--</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Heatmap -->
+    <section class="section">
+        <h2>Queue Activity Heatmap</h2>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                <tr>
+                    <th>Day of Week</th>
+                    <th>Hour</th>
+                    <th>Token Count</th>
+                </tr>
+                </thead>
+                <tbody id="heatmapTable">
+                <tr>
+                    <td colspan="3">Load analytics to view heatmap</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Peak Hours -->
+    <section class="section">
+        <h2>Peak Hours</h2>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                <tr>
+                    <th>Hour</th>
+                    <th>Token Count</th>
+                </tr>
+                </thead>
+                <tbody id="peakHoursTable">
+                <tr>
+                    <td colspan="2">Load analytics to view peak hours</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Queue Replay -->
+    <section class="section">
+        <h2>Queue Replay</h2>
+        <p class="section-description">
+            View token status changes and queue events during a selected period.
+        </p>
+
+        <div class="replay-filters">
+
+            <div class="form-group">
+                <label for="startTime">Start Time</label>
+                <input type="datetime-local" id="startTime">
+            </div>
+
+            <div class="form-group">
+                <label for="endTime">End Time</label>
+                <input type="datetime-local" id="endTime">
+            </div>
+
+            <button type="button" id="replayBtn">
+                Load Queue Replay
+            </button>
+
+            <button type="button" id="replayCountBtn" class="secondary-btn">
+                Test Replay Count
+            </button>
+
+        </div>
+
+        <p id="replayMessage" class="message"></p>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                <tr>
+                    <th>Event ID</th>
+                    <th>Token ID</th>
+                    <th>Counter ID</th>
+                    <th>Event Type</th>
+                    <th>From Status</th>
+                    <th>To Status</th>
+                    <th>Actor User ID</th>
+                    <th>Created At</th>
+                </tr>
+                </thead>
+
+                <tbody id="replayTable">
+                <tr>
+                    <td colspan="8">Select a date range to load replay</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- AI Insights -->
+    <section class="section">
+        <div class="section-heading">
+            <div>
+                <h2>AI Queue Insights</h2>
+                <p class="section-description">
+                    Recommendations generated by the backend.
+                </p>
+            </div>
+
+            <button type="button" id="loadInsightsBtn">
+                Load AI Insights
+            </button>
+        </div>
+
+        <div id="insightsContainer" class="insights-grid">
+            <p>Load analytics to view AI insights.</p>
+        </div>
+
+        <p id="insightsMessage" class="message"></p>
+    </section>
+
+    <!-- Manual Rollup -->
+    <section class="section rollup-section">
+        <div>
+            <h2>Manual Analytics Rollup</h2>
+            <p>
+                Trigger the backend analytics rollup process.
+            </p>
+        </div>
+
+        <button type="button" id="rollupBtn">
+            Trigger Rollup
+        </button>
+
+        <p id="rollupMessage" class="message"></p>
+    </section>
+
+</div>
+
+<script src="Analytics.js"></script>
+</body>
+</html>

@@ -1,0 +1,130 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QueueWise - Feedback</title>
+    <link rel="stylesheet" href="Feedback.css">
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>QueueWise</h2>
+    <a href="Dashboard.html">Dashboard</a>
+    <a href="Customers.html">Customers</a>
+    <a href="Notifications.html">Notifications</a>
+    <a href="Feedback.html" class="active">Feedback</a>
+    <a href="Analytics.html">Analytics</a>
+    <a href="Login.html">Logout</a>
+</div>
+
+<div class="main-content">
+
+    <header>
+        <div>
+            <h1>Customer Feedback</h1>
+            <p>Manage and review customer feedback</p>
+        </div>
+    </header>
+
+    <div class="summary">
+        <div class="summary-card">
+            <h3>Total Feedback</h3>
+            <h2 id="totalFeedback">0</h2>
+        </div>
+
+        <div class="summary-card">
+            <h3>Average Rating</h3>
+            <h2 id="averageRating">0.0 / 5</h2>
+        </div>
+
+        <div class="summary-card">
+            <h3>Average Wait Satisfaction</h3>
+            <h2 id="averageWait">0.0 / 5</h2>
+        </div>
+    </div>
+
+    <section class="form-section">
+        <h2 id="formTitle">Submit Feedback</h2>
+
+        <form id="feedbackForm">
+
+            <div class="form-group">
+                <label for="tokenId">Token ID</label>
+                <input type="number" id="tokenId"
+                       placeholder="Enter existing Token ID" required>
+            </div>
+
+            <div class="form-group">
+                <label for="rating">Rating (1–5)</label>
+                <select id="rating" required>
+                    <option value="">Select rating</option>
+                    <option value="1">1 - Poor</option>
+                    <option value="2">2 - Fair</option>
+                    <option value="3">3 - Good</option>
+                    <option value="4">4 - Very Good</option>
+                    <option value="5">5 - Excellent</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="waitSatisfaction">Wait Satisfaction (1–5)</label>
+                <select id="waitSatisfaction" required>
+                    <option value="">Select satisfaction</option>
+                    <option value="1">1 - Very Unsatisfied</option>
+                    <option value="2">2 - Unsatisfied</option>
+                    <option value="3">3 - Neutral</option>
+                    <option value="4">4 - Satisfied</option>
+                    <option value="5">5 - Very Satisfied</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="comment">Comment</label>
+                <textarea id="comment" maxlength="500"
+                          placeholder="Write your feedback (optional)"></textarea>
+            </div>
+
+            <button type="submit" id="submitBtn">Submit Feedback</button>
+            <button type="button" id="cancelBtn" class="cancel-btn"
+                    onclick="cancelEdit()" hidden>Cancel</button>
+
+        </form>
+
+        <p id="message"></p>
+    </section>
+
+    <section class="table-section">
+        <div class="table-header">
+            <h2>Feedback Records</h2>
+            <input type="text" id="searchInput"
+                   placeholder="Search feedback...">
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Token ID</th>
+                    <th>Customer ID</th>
+                    <th>Rating</th>
+                    <th>Wait Satisfaction</th>
+                    <th>Comment</th>
+                    <th>Created At</th>
+                    <th>Actions</th>
+                </tr>
+                </thead>
+
+                <tbody id="feedbackTable">
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+</div>
+
+<script src="Feedback.js"></script>
+</body>
+</html>

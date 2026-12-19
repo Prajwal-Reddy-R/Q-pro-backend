@@ -1,0 +1,258 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QueueWise Pro - Dashboard</title>
+    <link rel="stylesheet" href="Dashboard.css">
+</head>
+<body>
+
+<div class="dashboard-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <h2>QueueWise <span>Pro</span></h2>
+        </div>
+
+        <p class="menu-heading">MAIN MENU</p>
+
+        <nav>
+            <a href="Dashboard.html" class="menu-item active">
+                <span>▦</span> Dashboard
+            </a>
+
+            <a href="Customers.html" class="menu-item">
+                <span>♙</span> Customers
+            </a>
+
+            <a href="Notifications.html" class="menu-item">
+                <span>♧</span> Notifications
+            </a>
+
+            <a href="Feedback.html" class="menu-item">
+                <span>☆</span> Feedback
+            </a>
+
+            <a href="Analytics.html" class="menu-item">
+                <span>▥</span> Analytics
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="Login.html" class="menu-item logout">
+                <span>⇥</span> Logout
+            </a>
+        </div>
+
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Top Header -->
+        <header class="top-header">
+
+            <div>
+                <h2>Dashboard Overview</h2>
+                <p>Welcome to QueueWise Pro</p>
+            </div>
+
+            <div class="header-right">
+                <span id="currentDate"></span>
+
+                <div class="profile">
+                    <div class="profile-icon">A</div>
+                    <span>Admin</span>
+                </div>
+            </div>
+
+        </header>
+
+
+        <!-- Dashboard Content -->
+        <section class="dashboard-content">
+
+            <h3 class="section-title">Queue Summary</h3>
+
+            <!-- Summary Cards -->
+            <div class="cards-container">
+
+                <div class="summary-card">
+                    <div class="card-icon blue">♙</div>
+                    <p>Total Customers</p>
+                    <h2 id="totalCustomers">0</h2>
+                    <small>Registered customers</small>
+                </div>
+
+                <div class="summary-card">
+                    <div class="card-icon green">✓</div>
+                    <p>Active Tokens</p>
+                    <h2 id="activeTokens">0</h2>
+                    <small>Currently active</small>
+                </div>
+
+                <div class="summary-card">
+                    <div class="card-icon orange">◷</div>
+                    <p>Waiting Customers</p>
+                    <h2 id="waitingCustomers">0</h2>
+                    <small>Waiting in queue</small>
+                </div>
+
+                <div class="summary-card">
+                    <div class="card-icon purple">✔</div>
+                    <p>Completed Services</p>
+                    <h2 id="completedServices">0</h2>
+                    <small>Services completed</small>
+                </div>
+
+            </div>
+
+
+            <!-- Middle Section -->
+            <div class="middle-section">
+
+                <!-- Queue Status -->
+                <div class="content-card queue-card">
+
+                    <h3>Queue Status</h3>
+
+                    <p class="card-description">
+                        Current queue performance
+                    </p>
+
+                    <div class="queue-item">
+                        <div>
+                            <span>Average Waiting Time</span>
+                            <h2 id="averageWaitingTime">0.00 min</h2>
+                        </div>
+
+                        <span class="status-badge normal">Normal</span>
+                    </div>
+
+                    <div class="queue-item">
+                        <div>
+                            <span>Currently Serving</span>
+                            <h2 id="currentlyServing">0</h2>
+                        </div>
+
+                        <span class="status-badge serving">Serving</span>
+                    </div>
+
+                    <div class="queue-item">
+                        <div>
+                            <span>Queue Efficiency</span>
+                            <h2>85%</h2>
+                        </div>
+
+                        <span class="status-badge good">Good</span>
+                    </div>
+
+                </div>
+
+
+                <!-- Weekly Activity -->
+                <div class="content-card activity-card">
+
+                    <h3>Weekly Activity</h3>
+
+                    <p class="card-description">
+                        Customer service overview
+                    </p>
+
+                    <div class="chart">
+
+                        <div class="chart-column">
+                            <div class="bar" style="height:0%"></div>
+                            <span>Mon</span>
+                        </div>
+
+                        <div class="chart-column">
+                            <div class="bar" style="height:0%"></div>
+                            <span>Tue</span>
+                        </div>
+
+                        <div class="chart-column">
+                            <div class="bar" style="height:0%"></div>
+                            <span>Wed</span>
+                        </div>
+
+                        <div class="chart-column">
+                            <div class="bar" style="height:0%"></div>
+                            <span>Thu</span>
+                        </div>
+
+                        <div class="chart-column">
+                            <div class="bar" style="height:0%"></div>
+                            <span>Fri</span>
+                        </div>
+
+                        <div class="chart-column">
+                            <div class="bar" style="height:0%"></div>
+                            <span>Sat</span>
+                        </div>
+
+                        <div class="chart-column">
+                            <div class="bar" style="height:0%"></div>
+                            <span>Sun</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Recent Activity -->
+            <div class="content-card recent-card">
+
+                <h3>Recent Customer Activity</h3>
+
+                <p class="card-description">
+                    Latest queue updates
+                </p>
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+                        <tr>
+                            <th>Token ID</th>
+                            <th>Customer Name</th>
+                            <th>Service</th>
+                            <th>Status</th>
+                        </tr>
+                        </thead>
+
+                        <tbody id="activityTable">
+
+                        <tr>
+                            <td colspan="4">
+                                Loading recent activity...
+                            </td>
+                        </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="Dashboard.js"></script>
+
+</body>
+</html>

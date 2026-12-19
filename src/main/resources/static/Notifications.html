@@ -1,0 +1,179 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QueueWise - Notifications</title>
+    <link rel="stylesheet" href="Notifications.css">
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>QueueWise</h2>
+    <a href="Dashboard.html">Dashboard</a>
+    <a href="Customers.html">Customers</a>
+    <a href="Notifications.html" class="active">Notifications</a>
+    <a href="Feedback.html">Feedback</a>
+    <a href="Analytics.html">Analytics</a>
+    <a href="Login.html">Logout</a>
+</div>
+
+<div class="main-content">
+
+    <header>
+        <div>
+            <h1>Notifications</h1>
+            <p>Manage and monitor customer notifications</p>
+        </div>
+        <button class="refresh-btn" onclick="fetchNotifications()">Refresh</button>
+    </header>
+
+    <div class="summary">
+        <div class="summary-card">
+            <h3>Total Notifications</h3>
+            <h2 id="totalCount">0</h2>
+        </div>
+
+        <div class="summary-card">
+            <h3>Delivered</h3>
+            <h2 id="deliveredCount">0</h2>
+        </div>
+
+        <div class="summary-card">
+            <h3>Pending</h3>
+            <h2 id="pendingCount">0</h2>
+        </div>
+
+        <div class="summary-card">
+            <h3>Acknowledged</h3>
+            <h2 id="acknowledgedCount">0</h2>
+        </div>
+    </div>
+
+    <section class="form-section">
+        <h2 id="formHeading">Create Notification</h2>
+
+        <form id="notificationForm">
+
+            <div class="form-grid">
+
+                <div>
+                    <label>Tenant ID</label>
+                    <input type="number" id="tenantId" min="1" required>
+                </div>
+
+                <div>
+                    <label>Branch ID</label>
+                    <input type="number" id="branchId" min="1" required>
+                </div>
+
+                <div>
+                    <label>Token ID</label>
+                    <input type="number" id="tokenId" min="1" required>
+                </div>
+
+                <div>
+                    <label>Customer ID</label>
+                    <input type="number" id="customerId" min="1" required>
+                </div>
+
+                <div>
+                    <label>Notification Type</label>
+                    <input type="text" id="type" maxlength="32"
+                           placeholder="Example: QUEUE_UPDATE" required>
+                </div>
+
+                <div>
+                    <label>Delivery Channel</label>
+                    <select id="deliveryChannel" required>
+                        <option value="WEB_PUSH">WEB_PUSH</option>
+                        <option value="SMS">SMS</option>
+                        <option value="EMAIL">EMAIL</option>
+                    </select>
+                </div>
+
+                <div class="full-width">
+                    <label>Title</label>
+                    <input type="text" id="title" maxlength="120"
+                           placeholder="Enter notification title" required>
+                </div>
+
+                <div class="full-width">
+                    <label>Message</label>
+                    <textarea id="message" maxlength="500"
+                              placeholder="Enter notification message"
+                              required></textarea>
+                </div>
+
+                <div>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="isDelivered">
+                        Delivered
+                    </label>
+                </div>
+
+                <div>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="isAcknowledged">
+                        Acknowledged
+                    </label>
+                </div>
+
+            </div>
+
+            <div class="form-buttons">
+                <button type="submit" id="submitBtn">Add Notification</button>
+                <button type="button" class="cancel-btn"
+                        id="cancelBtn" onclick="resetForm()" hidden>
+                    Cancel Edit
+                </button>
+            </div>
+
+        </form>
+
+        <p id="formMessage"></p>
+    </section>
+
+    <section class="table-section">
+
+        <div class="table-heading">
+            <h2>Notification Records</h2>
+
+            <input type="text" id="searchInput"
+                   placeholder="Search notifications...">
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Customer ID</th>
+                    <th>Token ID</th>
+                    <th>Type</th>
+                    <th>Title</th>
+                    <th>Message</th>
+                    <th>Channel</th>
+                    <th>Delivered</th>
+                    <th>Acknowledged</th>
+                    <th>Created At</th>
+                    <th>Actions</th>
+                </tr>
+                </thead>
+
+                <tbody id="notificationTable">
+                <tr>
+                    <td colspan="11">Loading notifications...</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </section>
+
+</div>
+
+<script src="Notifications.js"></script>
+</body>
+</html>

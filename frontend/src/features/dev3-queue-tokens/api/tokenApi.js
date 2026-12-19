@@ -1,4 +1,4 @@
-import httpClient from "../../../shared/api/httpClient.js";
+
 
 // =============================================================================
 // DEVELOPER 3 - PUBLIC TOKEN API (STUB - IMPLEMENT YOUR METHODS HERE)
@@ -23,6 +23,45 @@ import httpClient from "../../../shared/api/httpClient.js";
 //   - customerId comes from Dev 4: GET /customer/fetch (seed customerId = 6 is free!)
 // =============================================================================
 
+
+
+import httpClient from "../../../shared/api/httpClient.js";
+
+const BASE_URL = "/api/public/tokens";
+
 export const tokenApi = {
-  // Add your axios calls using httpClient here
+
+    bookToken: async (bookingData) => {
+
+        const response = await httpClient.post(
+            `${BASE_URL}/book`,
+            bookingData
+        );
+
+        return response.data;
+    },
+
+    markArrival: async (tokenId, tenantId = 1) => {
+
+        const response = await httpClient.post(
+            `${BASE_URL}/${tokenId}/arrive`,
+            null,
+            {
+                params: { tenantId }
+            }
+        );
+
+        return response.data;
+    },
+
+    recoverToken: async (recoveryData) => {
+
+        const response = await httpClient.post(
+            `${BASE_URL}/recover`,
+            recoveryData
+        );
+
+        return response.data;
+    }
+
 };

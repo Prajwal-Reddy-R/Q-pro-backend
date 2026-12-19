@@ -1,4 +1,4 @@
-import httpClient from "../../../shared/api/httpClient.js";
+
 
 // =============================================================================
 // DEVELOPER 3 - WAIT PREDICTION / ETA API (STUB - IMPLEMENT YOUR METHODS HERE)
@@ -11,6 +11,23 @@ import httpClient from "../../../shared/api/httpClient.js";
 //   Returns: { predictedWaitMinutes, windowStartMinutes, windowEndMinutes, confidencePct, emaServiceMinutes }
 // =============================================================================
 
+import httpClient from "../../../shared/api/httpClient.js";
+
 export const predictionApi = {
-  // Add your axios calls using httpClient here
+
+    // Calculate predicted waiting time for a token
+    getEta: async (tokenId, tenantId = 1) => {
+
+        const response = await httpClient.post(
+            `/api/public/tokens/${tokenId}/eta`,
+            null,
+            {
+                params: {
+                    tenantId
+                }
+            }
+        );
+
+        return response.data;
+    }
 };

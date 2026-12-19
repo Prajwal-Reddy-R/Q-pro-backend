@@ -1,4 +1,4 @@
-import httpClient from "../../../shared/api/httpClient.js";
+
 
 // =============================================================================
 // DEVELOPER 3 - STAFF COUNTER DISPATCH API (STUB - IMPLEMENT YOUR METHODS HERE)
@@ -15,6 +15,57 @@ import httpClient from "../../../shared/api/httpClient.js";
 //     in dev1-auth-admin/pages/LoginPage.jsx from "/kiosk" to "/staff"!
 // =============================================================================
 
+import httpClient from "../../../shared/api/httpClient.js";
+
 export const dispatchApi = {
-  // Add your axios calls using httpClient here
+
+    // 1. Call next token
+    callNext: async (counterId, tenantId = 1, branchId = 1, serviceId = 1) => {
+
+        const response = await httpClient.post(
+            `/api/staff/counters/${counterId}/call-next`,
+            null,
+            {
+                params: {
+                    tenantId,
+                    branchId,
+                    serviceId
+                }
+            }
+        );
+
+        return response.data;
+    },
+
+    // 2. Start service
+    startService: async (tokenId, tenantId = 1) => {
+
+        const response = await httpClient.post(
+            `/api/staff/tokens/${tokenId}/start`,
+            null,
+            {
+                params: {
+                    tenantId
+                }
+            }
+        );
+
+        return response.data;
+    },
+
+    // 3. Complete service
+    completeService: async (tokenId, tenantId = 1) => {
+
+        const response = await httpClient.post(
+            `/api/staff/tokens/${tokenId}/complete`,
+            null,
+            {
+                params: {
+                    tenantId
+                }
+            }
+        );
+
+        return response.data;
+    }
 };
